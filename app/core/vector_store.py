@@ -7,9 +7,10 @@ class VectorStore:
     Qdrant 向量資料庫連接管理類別。
     """
     def __init__(self):
-        # 初始化 Qdrant 客戶端，連接到指定 URL
+        # 初始化 Qdrant 客戶端，連接到指定 URL 並帶入 API Key
         self.client = QdrantClient(
             url=settings.VECTOR_DATABASE_URL,
+            api_key=settings.VECTOR_DATABASE_API_KEY,
         )
 
     async def close(self):
