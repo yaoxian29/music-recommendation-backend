@@ -37,6 +37,7 @@ class AudioFeatures(SQLModel, table=True):
 # 定義使用者聽歌紀錄模型
 class UserSongPlay(SQLModel, table=True):
     __tablename__ = "user_song_play"
-    
+
     user_id: str = Field(primary_key=True, index=True)
     song_id: str = Field(primary_key=True, index=True)
+    play_count: Optional[int] = Field(default=None)
